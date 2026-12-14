@@ -242,7 +242,12 @@ src/
 scripts/           Manifest 后处理与图标生成脚本
 public/icons/      扩展图标
 manifest.json      开发态扩展清单
+backend/           Go 本地分类后端：持久任务、网页证据抓取和 Provider 路由
 ```
+
+### 本地分类后端
+
+`backend/` 提供独立的 Go 服务，用于把大批量网页证据抓取拆成可恢复的小批次。当前实现按 Firecrawl、Jina Reader、Tavily、Exa、本地抓取的顺序执行并保存每条结果；分类改为逐级独立会话，只暴露已锁定父路径和直接子节点，后续会话不得质疑前置结果，最终只允许叶子目录。叶子路径完成后由独立审核会话标记 `supported`、`uncertain` 或 `incorrect`，但不覆盖主线分类。实验命令还会重构书签标题，将标签与描述写入 HTML，并输出包含完整证据正文的知识库 JSONL。插件端接入仍在后续阶段。配置和本地运行方式见 [`backend/README.md`](backend/README.md)。
 
 ## 📌 当前状态与限制
 
